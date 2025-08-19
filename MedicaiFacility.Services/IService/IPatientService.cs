@@ -15,5 +15,6 @@ namespace MedicaiFacility.Service.IService
         IEnumerable<Patient> GetAllPatients();
         void UpdatePatient(Patient patient);
         void DeletePatient(int id);
+        List<Patient> SearchPatients(string searchTerm);
     }
 }

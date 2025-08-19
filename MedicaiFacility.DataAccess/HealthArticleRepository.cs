@@ -17,9 +17,10 @@ namespace MedicaiFacility.DataAccess
             _context = context;
         }
 
-        public void deleteById(int id) {
+        public void deleteById(int id)
+        {
             var item = _context.HealthArticles.FirstOrDefault(x => x.ArticleId == id);
-            _context.HealthArticles.Remove(item);   
+            _context.HealthArticles.Remove(item);
             _context.SaveChanges();
         }
 
@@ -30,7 +31,7 @@ namespace MedicaiFacility.DataAccess
             .OrderByDescending(h => h.ArticleId)
             .ToList();
             var total = list.Count();
-            int skip = (pg-1)*pageSize;
+            int skip = (pg - 1) * pageSize;
             var data = list.Skip(skip).Take(pageSize).ToList();
             return (data, total);
         }
@@ -39,31 +40,46 @@ namespace MedicaiFacility.DataAccess
         {
             return _context.HealthArticles
                                  .Include(h => h.Author)
-                          
+
                                  .FirstOrDefault(h => h.ArticleId == id);
         }
 
         public List<HealthArticle> GetAll()
         {
-           return _context.HealthArticles
-             .Include(h => h.Author)
-            
-             .ToList();
+            return _context.HealthArticles
+              .Include(h => h.Author)
+
+              .ToList();
         }
 
         public void Save(HealthArticle healthArticle)
         {
-           _context.HealthArticles.Add(healthArticle);
+            _context.HealthArticles.Add(healthArticle);
             _context.SaveChanges();
         }
 
         public void Udpate(HealthArticle healthArticle)
         {
             _context.Update(healthArticle);
-            _context.SaveChanges(true); 
+            _context.SaveChanges(true);
         }
 
-    
-      
+
+
+        public List<HealthArticle> SearchArticles(string searchTerm)
+        {
+            if (string.IsNullOrEmpty(searchTerm))
+                return GetAll();
+
+            searchTerm = searchTerm.ToLower();
+            return _context.HealthArticles
+                .Include(h => h.Author)
+                .Where(h =>
+                    h.Title.ToLower().Contains(searchTerm) ||
+                    h.Content.ToLower().Contains(searchTerm) ||
+                    (h.Author != null && h.Author.FullName.ToLower().Contains(searchTerm)))
+                .OrderByDescending(h => h.ArticleId)
+                .ToList();
+        }
     }
 }

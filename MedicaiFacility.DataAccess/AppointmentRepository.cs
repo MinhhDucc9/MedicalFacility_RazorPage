@@ -19,14 +19,15 @@ namespace MedicaiFacility.DataAccess
 		}
 		public void Create(Appointment appointment)
 		{
-			_context.Appointments.Add(appointment);	
+			_context.Appointments.Add(appointment);
 			_context.SaveChanges();
 		}
 
 		public void DeleteById(int id)
 		{
-			var item = _context.Appointments.FirstOrDefault(x=>x.AppointmentId == id);
-			if (item != null) { 
+			var item = _context.Appointments.FirstOrDefault(x => x.AppointmentId == id);
+			if (item != null)
+			{
 				_context.Appointments.Remove(item);
 				_context.SaveChanges();
 			}
@@ -34,19 +35,19 @@ namespace MedicaiFacility.DataAccess
 
 		public List<Appointment> GetAll()
 		{
-			return _context.Appointments.OrderByDescending(x=>x.AppointmentId)
-				.Include(x=>x.Expert).ThenInclude(x=>x.Expert).Include(x => x.Patient).ThenInclude(x=>x.PatientNavigation).Include(x=>x.Facility)
+			return _context.Appointments.OrderByDescending(x => x.AppointmentId)
+				.Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
 				.ToList();
 		}
 
 		public (List<Appointment> list, int totalItems) GetALlPagainations(int pg, int pageSize)
 		{
-			var list = _context.Appointments.OrderByDescending(x => x.AppointmentId).Include(x=>x.Transaction)
-                .Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
-                .ToList();
+			var list = _context.Appointments.OrderByDescending(x => x.AppointmentId).Include(x => x.Transaction)
+				.Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
+				.ToList();
 			var total = list.Count();
-			Pager pager = new Pager(total,pg,pageSize);
-			int skip = (pg-1)*pageSize;
+			Pager pager = new Pager(total, pg, pageSize);
+			int skip = (pg - 1) * pageSize;
 			var data = list.Skip(skip).Take(pager.Pagesize).ToList();
 			return (data, total);
 		}
@@ -55,7 +56,7 @@ namespace MedicaiFacility.DataAccess
 		{
 			return _context.Appointments.OrderByDescending(x => x.AppointmentId)
 				.Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation)
-                .Include(x => x.Transaction).Include(x=>x.Facility)
+				.Include(x => x.Transaction).Include(x => x.Facility)
 				.FirstOrDefault(x => x.AppointmentId == id);
 		}
 
@@ -67,29 +68,48 @@ namespace MedicaiFacility.DataAccess
 		}
 
 
-        public (List<Appointment> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize,int patientId)
-        {
-            var list = _context.Appointments.Where(x=>x.PatientId== patientId).OrderByDescending(x => x.AppointmentId).Include(x => x.Transaction)
-                .Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
-                .ToList();
-            var total = list.Count();
-			
-            int skip = (pg - 1) * pageSize;
-            var data = list.Skip(skip).Take(pageSize).ToList();
-            return (data, total);
-        }
+		public (List<Appointment> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize, int patientId)
+		{
+			var list = _context.Appointments.Where(x => x.PatientId == patientId).OrderByDescending(x => x.AppointmentId).Include(x => x.Transaction)
+				.Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
+				.ToList();
+			var total = list.Count();
 
-        public (List<Appointment> list, int totalItems) GetALlPagainationsByExpertId(int pg, int pageSize, int expertId)
-        {
-            var list = _context.Appointments.Where(x => x.ExpertId == expertId).OrderByDescending(x => x.AppointmentId).Include(x => x.Transaction)
-                .Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
-                .ToList();
-            var total = list.Count();
+			int skip = (pg - 1) * pageSize;
+			var data = list.Skip(skip).Take(pageSize).ToList();
+			return (data, total);
+		}
 
-            int skip = (pg - 1) * pageSize;
-            var data = list.Skip(skip).Take(pageSize).ToList();
-            return (data, total);
-        }
-		
-    }
+		public (List<Appointment> list, int totalItems) GetALlPagainationsByExpertId(int pg, int pageSize, int expertId)
+		{
+			var list = _context.Appointments.Where(x => x.ExpertId == expertId).OrderByDescending(x => x.AppointmentId).Include(x => x.Transaction)
+				.Include(x => x.Expert).ThenInclude(x => x.Expert).Include(x => x.Patient).ThenInclude(x => x.PatientNavigation).Include(x => x.Facility)
+				.ToList();
+			var total = list.Count();
+
+			int skip = (pg - 1) * pageSize;
+			var data = list.Skip(skip).Take(pageSize).ToList();
+			return (data, total);
+		}
+
+		public List<Appointment> SearchAppointments(string searchTerm)
+		{
+			if (string.IsNullOrEmpty(searchTerm))
+				return GetAll();
+
+			searchTerm = searchTerm.ToLower();
+			return _context.Appointments
+				.OrderByDescending(x => x.AppointmentId)
+				.Include(x => x.Transaction)
+				.Include(x => x.Expert).ThenInclude(x => x.Expert)
+				.Include(x => x.Patient).ThenInclude(x => x.PatientNavigation)
+				.Include(x => x.Facility)
+				.Where(x =>
+					x.Patient.PatientNavigation.FullName.ToLower().Contains(searchTerm) ||
+					x.Expert.Expert.FullName.ToLower().Contains(searchTerm) ||
+					x.Facility.FacilityName.ToLower().Contains(searchTerm) ||
+					x.Facility.Address.ToLower().Contains(searchTerm))
+				.ToList();
+		}
+	}
 }

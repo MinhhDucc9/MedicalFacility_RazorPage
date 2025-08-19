@@ -219,6 +219,102 @@ namespace MedicaiFacility.DataAccess
 
             return (data, totalItem);
         }
+
+        public (List<MedicalExpert>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, string department, decimal? minPrice, decimal? maxPrice, int? minExperience, int? maxExperience, int pg, int pageSize)
+        {
+            var query = _context.MedicalExperts
+                .Include(me => me.Expert)
+                .Include(me => me.MedicalExpertSchedules)
+                .Include(me => me.Facility)
+                .AsQueryable();
+
+            // Apply search
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                searchTerm = searchTerm.ToLower();
+                query = query.Where(me =>
+                    (me.Expert != null && me.Expert.FullName.ToLower().Contains(searchTerm)) ||
+                    me.Specialization.ToLower().Contains(searchTerm) ||
+                    me.Department.ToLower().Contains(searchTerm) ||
+                    (me.Facility != null && me.Facility.FacilityName.ToLower().Contains(searchTerm)) ||
+                    (me.Facility != null && me.Facility.Address.ToLower().Contains(searchTerm))
+                );
+            }
+
+            // Apply filters
+            if (!string.IsNullOrEmpty(department))
+            {
+                query = query.Where(me => me.Department.ToLower().Contains(department.ToLower()));
+            }
+
+            if (minPrice.HasValue)
+            {
+                query = query.Where(me => me.PriceBooking >= minPrice.Value);
+            }
+
+            if (maxPrice.HasValue)
+            {
+                query = query.Where(me => me.PriceBooking <= maxPrice.Value);
+            }
+
+            if (minExperience.HasValue)
+            {
+                query = query.Where(me => me.ExperienceYears >= minExperience.Value);
+            }
+
+            if (maxExperience.HasValue)
+            {
+                query = query.Where(me => me.ExperienceYears <= maxExperience.Value);
+            }
+
+            // Apply sorting
+            if (!string.IsNullOrEmpty(filterBy))
+            {
+                switch (filterBy.ToLower())
+                {
+                    case "name":
+                        query = query.OrderBy(me => me.Expert.FullName);
+                        break;
+                    case "name_desc":
+                        query = query.OrderByDescending(me => me.Expert.FullName);
+                        break;
+                    case "specialization":
+                        query = query.OrderBy(me => me.Specialization);
+                        break;
+                    case "specialization_desc":
+                        query = query.OrderByDescending(me => me.Specialization);
+                        break;
+                    case "experience":
+                        query = query.OrderBy(me => me.ExperienceYears);
+                        break;
+                    case "experience_desc":
+                        query = query.OrderByDescending(me => me.ExperienceYears);
+                        break;
+                    case "price":
+                        query = query.OrderBy(me => me.PriceBooking);
+                        break;
+                    case "price_desc":
+                        query = query.OrderByDescending(me => me.PriceBooking);
+                        break;
+                    default:
+                        query = query.OrderBy(me => me.ExpertId);
+                        break;
+                }
+            }
+            else
+            {
+                query = query.OrderBy(me => me.ExpertId);
+            }
+
+            int totalItem = query.Count();
+            var data = query
+                .Skip((pg - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return (data, totalItem);
+        }
+
         public List<MedicalExpert> SearchDoctors(string searchTerm)
         {
             searchTerm = searchTerm?.ToLower();

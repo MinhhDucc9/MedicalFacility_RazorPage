@@ -12,6 +12,12 @@ namespace MedicaiFacility.RazorPage.Pages.Diseases
     {
         public List<Disease> Diseases { get; set; } 
         public Pager Pager { get; set; } 
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string FilterBy { get; set; }
 
         private readonly IDiseaseService _diseaseService;
         public IndexModel(IDiseaseService diseaseService)
@@ -25,9 +31,21 @@ namespace MedicaiFacility.RazorPage.Pages.Diseases
                 return RedirectToPage("/Index");
             }
             int pageSize = 5;
-            var (diseasesAll, totalItem) = _diseaseService.FindAllWithPagination(pg, pageSize);
-            Pager = new Pager(totalItem, pg, pageSize);
-            Diseases = diseasesAll;
+            
+            // Use search and filter if parameters are provided
+            if (!string.IsNullOrEmpty(SearchTerm) || !string.IsNullOrEmpty(FilterBy))
+            {
+                var (diseasesAll, totalItem) = _diseaseService.SearchAndFilter(SearchTerm, FilterBy, pg, pageSize);
+                Pager = new Pager(totalItem, pg, pageSize);
+                Diseases = diseasesAll;
+            }
+            else
+            {
+                var (diseasesAll, totalItem) = _diseaseService.FindAllWithPagination(pg, pageSize);
+                Pager = new Pager(totalItem, pg, pageSize);
+                Diseases = diseasesAll;
+            }
+            
             return Page();
         }
     }

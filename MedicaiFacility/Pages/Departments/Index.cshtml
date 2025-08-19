@@ -5,9 +5,46 @@
     Layout = "~/Pages/Shared/_LayoutAdmin.cshtml";
 }
 
-
-
 <h2>Department List</h2>
+
+<!-- Search and Filter Section -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label for="SearchTerm" class="form-label">Search</label>
+                <input type="text" class="form-control" id="SearchTerm" name="SearchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search by name or description...">
+            </div>
+            <div class="col-md-2">
+                <label for="FilterBy" class="form-label">Sort By</label>
+                <select class="form-select" id="FilterBy" name="FilterBy">
+                    <option value="">Default</option>
+                    <option value="name" selected="@(Model.FilterBy == "name")">Name (A-Z)</option>
+                    <option value="name_desc" selected="@(Model.FilterBy == "name_desc")">Name (Z-A)</option>
+                    <option value="id" selected="@(Model.FilterBy == "id")">ID (Low-High)</option>
+                    <option value="id_desc" selected="@(Model.FilterBy == "id_desc")">ID (High-Low)</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label for="IsActive" class="form-label">Status</label>
+                <select class="form-select" id="IsActive" name="IsActive">
+                    <option value="">All</option>
+                    <option value="true" selected="@(Model.IsActive == true)">Active</option>
+                    <option value="false" selected="@(Model.IsActive == false)">Inactive</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">&nbsp;</label>
+                <div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="/Departments/Index" class="btn btn-secondary">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
 <button class="btn btn-sm btn-primary m-2" onclick="openModal('Create')">Add New Department</button>
 <table class="table table-bordered">
     <thead class="thead-dark">
@@ -44,26 +81,26 @@
         @if (Model.Pager.CurrentPage > 1)
         {
             <li class="page-item">
-                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.StartPage)">First</a>
+                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.StartPage)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-IsActive="@Model.IsActive">First</a>
             </li>
             <li class="page-item">
-                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.CurrentPage-1)">Previous</a>
+                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.CurrentPage-1)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-IsActive="@Model.IsActive">Previous</a>
             </li>
 
         }
         @for (var pge = Model.Pager.StartPage; pge <= Model.Pager.EndPage; pge++)
         {
             <li class="page-item  @(pge == Model.Pager.CurrentPage? "active": "")">
-                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@pge">@pge</a>
+                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@pge" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-IsActive="@Model.IsActive">@pge</a>
             </li>
         }
         @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
         {
             <li class="page-item">
-                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.CurrentPage+1)">Next</a>
+                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.CurrentPage+1)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-IsActive="@Model.IsActive">Next</a>
             </li>
             <li class="page-item">
-                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.TotalPages)">Last</a>
+                <a class="page-link" asp-page="/Departments/Index" asp-route-pg="@(Model.Pager.TotalPages)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-IsActive="@Model.IsActive">Last</a>
             </li>
         }
     </ul>

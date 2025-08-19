@@ -22,6 +22,6 @@ namespace MedicaiFacility.DataAccess.IRepostory
         List<RatingsAndFeedback> GetFeedbacksByExpertId(int expertId);
         Task UpdateScheduleAsync(int expertId, List<string> selectedDays);
         List<MedicalExpert> getExpertsByFacilityId(int facilityId);
-
+        (List<MedicalExpert>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, string department, decimal? minPrice, decimal? maxPrice, int? minExperience, int? maxExperience, int pg, int pageSize);
     }
 }

@@ -67,13 +67,17 @@ namespace MedicaiFacility.Service
         public void DeletePatient(int id)
         {
             try
-        {
+            {
                 _patientRepository.Delete(id);
-        }
+            }
             catch (Exception ex)
-        {
+            {
                 throw new Exception($"Failed to delete patient with ID {id}: {ex.Message}", ex);
             }
+        }
+        public List<Patient> SearchPatients(string searchTerm)
+        {
+            return _patientRepository.SearchPatients(searchTerm);
         }
     }
 }

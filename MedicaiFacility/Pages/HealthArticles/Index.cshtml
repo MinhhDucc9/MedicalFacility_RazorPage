@@ -7,6 +7,26 @@
 
 <h3>Health Article Management</h3>
 
+<!-- Simple Search Section -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label for="SearchTerm" class="form-label">Search Articles</label>
+                <input type="text" class="form-control" id="SearchTerm" name="SearchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search by title, content, or author...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="/HealthArticles/Index" class="btn btn-secondary">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
 @if (Model.HealthArticles.Count > 0)
 {
     <div class="row mb-4">
@@ -83,7 +103,7 @@ else
 		@for (var pge = Model.Pager.StartPage; pge <= Model.Pager.EndPage; pge++)
 		{
 			<li class="page-item  @(pge == Model.Pager.CurrentPage? "active": "")">
-                <a class="page-link" asp-page="/HealthArticles/Index" asp-route-pg="@pge">@pge</a>
+                <a class="page-link" asp-page="/HealthArticles/Index" asp-route-pg="@pge" asp-route-SearchTerm="@Model.SearchTerm">@pge</a>
 			</li>
 		}
 		@if (Model.Pager.CurrentPage < Model.Pager.TotalPages)

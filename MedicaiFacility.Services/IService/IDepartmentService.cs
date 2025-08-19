@@ -15,5 +15,6 @@ namespace MedicaiFacility.Service.IService
         void UpdateDepartment(Department department);
         void DeleteDepartment(int id);
         (List<Department>, int totalItem) FindAllWithPagination(int pg, int pageSize);
+        (List<Department>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, bool? isActive, int pg, int pageSize);
     }
 }

@@ -71,6 +71,12 @@ namespace MedicaiFacility.Service
         {
             return _medicalExpertRepository.FindAllWithPagination(pg, pageSize);
         }
+
+        public (List<MedicalExpert>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, string department, decimal? minPrice, decimal? maxPrice, int? minExperience, int? maxExperience, int pg, int pageSize)
+        {
+            return _medicalExpertRepository.SearchAndFilter(searchTerm, filterBy, department, minPrice, maxPrice, minExperience, maxExperience, pg, pageSize);
+        }
+
         public List<MedicalExpert> GetAllMedicalExpert()
         {
             return _medicalExpertRepository.GetAllMedicalExpert();

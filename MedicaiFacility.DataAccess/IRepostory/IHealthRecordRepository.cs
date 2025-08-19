@@ -18,6 +18,6 @@ namespace MedicaiFacility.DataAccess.IRepostory
         (List<HealthRecord>, int totalItem) findAllWithPagination(int pg, int pageSize);
 
         HealthRecord findByMedicalHistoryId(int hisId);
-
+        List<HealthRecord> SearchHealthRecords(string searchTerm);
     }
 }

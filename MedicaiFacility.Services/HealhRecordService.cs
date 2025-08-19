@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace MedicaiFacility.Service
 {
-    public class HealhRecordService:IHealthRecordService
+    public class HealhRecordService : IHealthRecordService
     {
         private readonly IHealthRecordRepository _healthRecordRepository;
         public HealhRecordService(IHealthRecordRepository healthRecordRepository)
@@ -23,13 +23,13 @@ namespace MedicaiFacility.Service
             _healthRecordRepository.deleteById(id);
         }
 
-        public (List<HealthRecord>, int totalItem) findAllWithPagination(int pg, int pageSize) 
+        public (List<HealthRecord>, int totalItem) findAllWithPagination(int pg, int pageSize)
             => _healthRecordRepository.findAllWithPagination(pg, pageSize);
 
 
-		public HealthRecord FindById(int id)
+        public HealthRecord FindById(int id)
         {
-           return _healthRecordRepository.FindById(id);
+            return _healthRecordRepository.FindById(id);
         }
 
         public HealthRecord findByMedicalHistoryId(int hisId)
@@ -39,17 +39,21 @@ namespace MedicaiFacility.Service
 
         public List<HealthRecord> GetAll()
         {
-           return _healthRecordRepository.GetAll();
+            return _healthRecordRepository.GetAll();
         }
 
         public void Save(HealthRecord healthRecord)
         {
-          _healthRecordRepository.Save(healthRecord);
+            _healthRecordRepository.Save(healthRecord);
         }
 
         public void Udpate(HealthRecord healthRecord)
         {
             _healthRecordRepository.Udpate(healthRecord);
+        }
+        public List<HealthRecord> SearchHealthRecords(string searchTerm)
+        {
+            return _healthRecordRepository.SearchHealthRecords(searchTerm);
         }
     }
 }

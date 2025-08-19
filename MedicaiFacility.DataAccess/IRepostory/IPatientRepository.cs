@@ -14,5 +14,6 @@ namespace MedicaiFacility.DataAccess.IRepostory
         IEnumerable<Patient> GetAllPatients();
         void Update(Patient patient);
         void Delete(int id);
+        List<Patient> SearchPatients(string searchTerm);
     }
 }

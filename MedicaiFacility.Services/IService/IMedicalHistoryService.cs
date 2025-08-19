@@ -17,5 +17,6 @@ namespace MedicaiFacility.Service.IService
         (List<MedicalHistory> list, int totalItems) GetALlPagainations(int pg, int pageSize);
         (List<MedicalHistory> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize, int patientId);
         (List<MedicalHistory> list, int totalItems) GetALlPagainationsByExpertId(int pg, int pageSize, int expertId);
+        List<MedicalHistory> SearchMedicalHistory(string searchTerm);
     }
 }

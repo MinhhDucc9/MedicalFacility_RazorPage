@@ -19,6 +19,10 @@ namespace MedicaiFacility.RazorPage.Pages.Transactions
 
         public Pager Pager { get; set; }
         public decimal TotalBalance { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
         private readonly ITransactionService _transactionService;
 
         private readonly ISystemBalanceService _systemBalanceService;
@@ -37,8 +41,14 @@ namespace MedicaiFacility.RazorPage.Pages.Transactions
             TotalBalance = _systemBalanceService.GetBalance(1).TotalBalance;
 
             int pageSize = 5;
-            var (listTransactionPagination, totalItems) = _transactionService.GetListByPagination(pg, pageSize);
+            
+            var (listTransactionPagination, totalItems) = !string.IsNullOrEmpty(SearchTerm)
+                ? (listTransactionPagination: _transactionService.SearchTransactions(SearchTerm), totalItems: _transactionService.SearchTransactions(SearchTerm).Count)
+                : _transactionService.GetListByPagination(pg, pageSize);
+                
             Pager = new Pager(totalItems, pg, pageSize);
+            
+            transactionViewModels.Clear(); // Clear previous data
             foreach (var transaction in listTransactionPagination)
             {
                 transactionViewModels.Add(new TransactionViewModel

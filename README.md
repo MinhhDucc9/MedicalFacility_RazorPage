@@ -1,95 +1,168 @@
+# PRN222 Medical Facility Management System
+
 ## Overview
 
-This project is a **Healthcare Online Platform** built using **ASP.NET Core Razor Pages** and **Entity Framework Core**. It allows users to search for doctors, book medical appointments, manage their health records, and access health-related information.
+A comprehensive medical facility management system built with ASP.NET Core Razor Pages, featuring user management, appointment scheduling, medical records, and facility administration.
 
 ## Features
 
-- **User Account Management**
-  - Register and manage accounts via email or phone number.
-  - Profile management for patients and doctors.
-- **Doctor & Clinic Search**
+### Core Functionality
 
-  - Search for doctors by name, specialty, clinic, location, ratings, and pricing.
-  - Search for healthcare facilities based on services and location.
+- User authentication and authorization (Admin, Patient, Medical Expert)
+- Medical facility and department management
+- Medical expert scheduling and appointment booking
+- Health records and medical history tracking
+- Patient management and transaction processing
+- Health articles and educational content
+- Ratings and feedback system
 
-- **Online Appointment Booking**
+### Search and Filter Functionality
 
-  - Choose a doctor or clinic, select an available time slot, confirm, and optionally make a payment.
-  - Cancel or reschedule appointments easily.
+The system now includes comprehensive search and filter capabilities across all major entities:
 
-- **Ratings & Reviews**
+#### 1. Departments
 
-  - Users can leave reviews and ratings (1-5 stars) after using the service.
-  - Public review system for transparency.
+- **Search**: By department name and description
+- **Filter**: By active/inactive status
+- **Sort**: By ID, name (ascending/descending)
 
-- **Online Medical Records**
+#### 2. Medical Experts
 
-  - Store medical history and diagnosis details.
-  - Share medical records securely with doctors.
-  - Upload and manage medical test results and diagnostic images.
+- **Search**: By name, specialization, department, facility name, and address
+- **Filter**: By department, price range, experience range
+- **Sort**: By name, specialization, experience, price (ascending/descending)
 
-- **Healthcare Information Portal**
-  - Articles on common diseases, prevention methods, and treatments.
-  - Updates on certified healthcare facilities.
+#### 3. Diseases
 
-## Technologies Used
+- **Search**: By disease name, symptoms, description, and department
+- **Filter**: By department
+- **Sort**: By ID, name, department (ascending/descending)
 
-- **ASP.NET Core 8 Razor Pages**
-- **Entity Framework Core**
-- **Bootstrap 5** for styling
-- **JavaScript (Fetch API)** for dynamic interactions
+#### 4. Medical Facilities
+
+- **Search**: By facility name, service, facility type, and contact info
+- **Filter**: By address
+- **Sort**: By ID, name, type, service (ascending/descending)
+
+### Technical Implementation
+
+#### Repository Pattern
+
+- Each entity has a dedicated repository with `SearchAndFilter` method
+- Consistent interface across all repositories
+- Efficient LINQ queries with proper includes for related data
+
+#### Service Layer
+
+- Business logic encapsulation
+- Consistent method signatures for search and filter operations
+- Proper error handling and validation
+
+#### UI Components
+
+- Bootstrap-based responsive search forms
+- Real-time filtering with preserved pagination
+- Clear and intuitive user interface
+- Consistent styling across all pages
+
+#### Pagination Integration
+
+- Search and filter parameters preserved across page navigation
+- Efficient data loading with proper page sizing
+- Maintains user context during browsing
 
 ## Architecture
 
-![image](https://github.com/user-attachments/assets/1ecd69c9-814a-4648-8a8b-b0aded0412b7)
-
-This project follows the **Three-Layer Architecture** pattern:
-
-1. **BusinessObjects Layer**: Contains entity classes and business models.
-2. **DataAccess Layer**: Handles database operations using Entity Framework Core.
-3. **Services Layer**: Implements business logic and interacts with the DataAccess layer.
-4. **WebRazorPage Layer**: The presentation layer using Razor Pages.
-
-## Installation
-
-### Prerequisites
-
-- .NET 8 SDK
-- SQL Server
-- Visual Studio / VS Code
-
-### Steps
-
-1. **Clone the repository**
-   ```sh
-   git clone <repository-url>
-   cd <project-folder>
-   ```
-2. **Setup the database**
-   - Update `appsettings.json` with your SQL Server connection string.
-   - Run migrations:
-     ```sh
-     dotnet ef database update
-     ```
-3. **Run the application**
-   ```sh
-   dotnet run
-   ```
-4. Open your browser and navigate to `https://localhost:7048/` (or the specified port).
-
-## File Structure
+### Project Structure
 
 ```
-📁 HealthcarePlatform
-│── 📂 BusinessObjects  # Entity and domain models
-│── 📂 DataAccess       # Database access layer
-│── 📂 Business         # Business logic layer
-│── 📂 WebRazorPage     # Presentation layer (Razor Pages)
-│── appsettings.json
-│── Program.cs
-│── README.md
+PRN222_Medical_Facility/
+├── MedicaiFacility/                 # Main web application
+│   ├── Pages/                       # Razor Pages
+│   ├── ViewModel/                   # View models
+│   └── wwwroot/                     # Static files
+├── MedicaiFacility.BusinessObject/  # Entity models
+├── MedicaiFacility.DataAccess/      # Data access layer
+│   ├── IRepostory/                  # Repository interfaces
+│   └── [Entity]Repository.cs        # Repository implementations
+└── MedicaiFacility.Services/        # Business logic layer
+    ├── IService/                    # Service interfaces
+    └── [Entity]Service.cs           # Service implementations
 ```
+
+### Data Flow
+
+1. **User Input**: Search/filter parameters entered in UI
+2. **Controller**: PageModel receives parameters via model binding
+3. **Service**: Business logic processes search criteria
+4. **Repository**: Database queries executed with LINQ
+5. **View**: Results displayed with preserved pagination
+
+## Usage Examples
+
+### Basic Search
+
+```
+Search Term: "cardiology"
+Filter By: "name"
+Status: "Active"
+```
+
+### Advanced Filtering
+
+```
+Department: "Cardiology"
+Min Price: 50.00
+Max Price: 200.00
+Min Experience: 5
+Max Experience: 20
+Sort By: "experience_desc"
+```
+
+### Address-based Search
+
+```
+Search Term: "hospital"
+Address: "downtown"
+Sort By: "name"
+```
+
+## Benefits
+
+1. **Improved User Experience**: Quick access to relevant information
+2. **Better Performance**: Efficient database queries with proper indexing
+3. **Scalability**: Consistent pattern across all entities
+4. **Maintainability**: Clean separation of concerns
+5. **Flexibility**: Multiple search criteria and sorting options
+
+## Future Enhancements
+
+- Full-text search capabilities
+- Advanced filtering with multiple criteria combinations
+- Search result highlighting
+- Search history and saved searches
+- Export filtered results
+- Real-time search suggestions
+
+## Getting Started
+
+1. Clone the repository
+2. Configure database connection in `appsettings.json`
+3. Run database migrations
+4. Build and run the application
+5. Access the admin panel to manage entities with search and filter functionality
+
+## Contributing
+
+Please follow the established patterns when adding new entities:
+
+1. Implement `SearchAndFilter` method in repository interface
+2. Add implementation in repository class
+3. Update service interface and implementation
+4. Modify page model to handle search parameters
+5. Add search UI to the view
+6. Update pagination to preserve search context
 
 ## License
 
-This project is open-source and available under the MIT License.
+This project is licensed under the MIT License.

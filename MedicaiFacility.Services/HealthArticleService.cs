@@ -18,32 +18,37 @@ namespace MedicaiFacility.Service
         }
         public void deleteById(int id)
         {
-           _healthArticleRepository.deleteById(id);
+            _healthArticleRepository.deleteById(id);
         }
 
         public (List<HealthArticle>, int totalItem) findAllWithPagination(int pg, int pageSize)
         {
-           return _healthArticleRepository.findAllWithPagination(pg, pageSize);
+            return _healthArticleRepository.findAllWithPagination(pg, pageSize);
         }
 
         public HealthArticle FindById(int id)
         {
-           return _healthArticleRepository.FindById(id);
+            return _healthArticleRepository.FindById(id);
         }
 
         public List<HealthArticle> GetAll()
         {
-           return _healthArticleRepository.GetAll();
+            return _healthArticleRepository.GetAll();
         }
 
         public void Save(HealthArticle healthArticle)
         {
-             _healthArticleRepository.Save(healthArticle);
+            _healthArticleRepository.Save(healthArticle);
         }
 
         public void Udpate(HealthArticle healthArticle)
         {
-          _healthArticleRepository.Udpate(healthArticle);
+            _healthArticleRepository.Udpate(healthArticle);
+        }
+        public List<HealthArticle> SearchArticles(string searchTerm)
+        {
+            return _healthArticleRepository.SearchArticles(searchTerm);
         }
     }
 }
+

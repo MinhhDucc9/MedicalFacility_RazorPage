@@ -24,6 +24,9 @@ namespace MedicaiFacility.RazorPage.Pages.Patients
         public IList<User> UserList { get; set; }
         public int TotalPages { get; set; }
         public int CurrentPage { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
   
 
         public IActionResult OnGet(int pg = 1)
@@ -32,7 +35,10 @@ namespace MedicaiFacility.RazorPage.Pages.Patients
             {
                 return RedirectToPage("/Index");
             }
-            var allPatients = _patientService.GetAllPatients().ToList();
+            
+            var allPatients = !string.IsNullOrEmpty(SearchTerm) 
+                ? _patientService.SearchPatients(SearchTerm).ToList()
+                : _patientService.GetAllPatients().ToList();
 
             int totalPatients = allPatients.Count;
             int pageSize = 5;
@@ -41,9 +47,5 @@ namespace MedicaiFacility.RazorPage.Pages.Patients
             Patients = allPatients.Skip((pg - 1) * pageSize).Take(pageSize).ToList();
             return Page();
         }
-
-
-
-
     }
 }

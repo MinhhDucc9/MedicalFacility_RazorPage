@@ -5,7 +5,25 @@
 }
 <h2>Appointments</h2>
 
-
+<!-- Simple Search Section -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label for="SearchTerm" class="form-label">Search Appointments</label>
+                <input type="text" class="form-control" id="SearchTerm" name="SearchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search by patient name, expert name, facility, or status...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="/Appointments/Index" class="btn btn-secondary">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 
 
 <table class="table table-bordered">
@@ -66,7 +84,7 @@
         @for (var pge = Model.Pager.StartPage; pge <= Model.Pager.EndPage; pge++)
         {
             <li class="page-item  @(pge == Model.Pager.CurrentPage ? "active" : "")">
-                <a class="page-link" asp-page="/Appointments/Index" asp-route-pg="@pge">@pge</a>
+                <a class="page-link" asp-page="/Appointments/Index" asp-route-pg="@pge" asp-route-SearchTerm="@Model.SearchTerm">@pge</a>
             </li>
         }
         @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)

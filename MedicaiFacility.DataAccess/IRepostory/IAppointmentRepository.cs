@@ -18,6 +18,6 @@ namespace MedicaiFacility.DataAccess.IRepostory
 		(List<Appointment> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize, int patientId);
 		(List<Appointment> list, int totalItems) GetALlPagainationsByExpertId(int pg, int pageSize, int expertId);
 		List<Appointment> GetAllByExpertId(int expertId);
-
+		List<Appointment> SearchAppointments(string searchTerm);
     }
 }

@@ -46,5 +46,10 @@ namespace MedicaiFacility.Service
         {
             return _diseaseRepository.FindAllWithPagination(pg, pageSize);
         }
+
+        public (List<Disease>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, int pg, int pageSize)
+        {
+            return _diseaseRepository.SearchAndFilter(searchTerm, filterBy, pg, pageSize);
+        }
     }
 }

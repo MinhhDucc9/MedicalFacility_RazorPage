@@ -66,6 +66,20 @@ namespace MedicaiFacility.DataAccess
 
         public HealthRecord findByMedicalHistoryId(int hisId) => _Context.HealthRecords.Include(x => x.HealthRecordDiseases).ThenInclude(x => x.Disease).ThenInclude(x => x.Department).FirstOrDefault(x => x.MedicalHistoryId == hisId);
 
+        public List<HealthRecord> SearchHealthRecords(string searchTerm)
+        {
+            if (string.IsNullOrEmpty(searchTerm))
+                return GetAll();
 
+            searchTerm = searchTerm.ToLower();
+            return _Context.HealthRecords
+                .Include(x => x.HealthRecordDiseases).ThenInclude(x => x.Disease).ThenInclude(x => x.Department)
+                .Where(x => 
+                    x.FileName.ToLower().Contains(searchTerm) ||
+                    x.TestResult.ToLower().Contains(searchTerm) ||
+                    x.Diagnosis.ToLower().Contains(searchTerm) ||
+                    x.Prescription.ToLower().Contains(searchTerm))
+                .ToList();
+        }
     }
 }

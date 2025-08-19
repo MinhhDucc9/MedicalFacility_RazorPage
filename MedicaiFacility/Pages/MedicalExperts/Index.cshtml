@@ -7,6 +7,66 @@
 }
 
 <h2>Medical Expert List</h2>
+
+<!-- Search and Filter Section -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-2">
+                <label for="SearchTerm" class="form-label">Search</label>
+                <input type="text" class="form-control" id="SearchTerm" name="SearchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search by name, specialization...">
+            </div>
+            <div class="col-md-2">
+                <label for="Department" class="form-label">Department</label>
+                <input type="text" class="form-control" id="Department" name="Department" 
+                       value="@Model.Department" placeholder="Department">
+            </div>
+            <div class="col-md-2">
+                <label for="MinPrice" class="form-label">Min Price</label>
+                <input type="number" step="0.01" class="form-control" id="MinPrice" name="MinPrice" 
+                       value="@Model.MinPrice" placeholder="Min Price">
+            </div>
+            <div class="col-md-2">
+                <label for="MaxPrice" class="form-label">Max Price</label>
+                <input type="number" step="0.01" class="form-control" id="MaxPrice" name="MaxPrice" 
+                       value="@Model.MaxPrice" placeholder="Max Price">
+            </div>
+            <div class="col-md-2">
+                <label for="MinExperience" class="form-label">Min Experience</label>
+                <input type="number" class="form-control" id="MinExperience" name="MinExperience" 
+                       value="@Model.MinExperience" placeholder="Min Years">
+            </div>
+            <div class="col-md-2">
+                <label for="MaxExperience" class="form-label">Max Experience</label>
+                <input type="number" class="form-control" id="MaxExperience" name="MaxExperience" 
+                       value="@Model.MaxExperience" placeholder="Max Years">
+            </div>
+            <div class="col-md-3">
+                <label for="FilterBy" class="form-label">Sort By</label>
+                <select class="form-select" id="FilterBy" name="FilterBy">
+                    <option value="">Default</option>
+                    <option value="name" selected="@(Model.FilterBy == "name")">Name (A-Z)</option>
+                    <option value="name_desc" selected="@(Model.FilterBy == "name_desc")">Name (Z-A)</option>
+                    <option value="specialization" selected="@(Model.FilterBy == "specialization")">Specialization (A-Z)</option>
+                    <option value="specialization_desc" selected="@(Model.FilterBy == "specialization_desc")">Specialization (Z-A)</option>
+                    <option value="experience" selected="@(Model.FilterBy == "experience")">Experience (Low-High)</option>
+                    <option value="experience_desc" selected="@(Model.FilterBy == "experience_desc")">Experience (High-Low)</option>
+                    <option value="price" selected="@(Model.FilterBy == "price")">Price (Low-High)</option>
+                    <option value="price_desc" selected="@(Model.FilterBy == "price_desc")">Price (High-Low)</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="/MedicalExperts/Index" class="btn btn-secondary">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
 <table class="table table-bordered">
     <thead class="thead-dark">
         <tr>
@@ -50,25 +110,25 @@
         @if (Model.Pager.CurrentPage > 1)
         {
             <li class="page-item">
-                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.StartPage)">First</a>
+                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.StartPage)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-Department="@Model.Department" asp-route-MinPrice="@Model.MinPrice" asp-route-MaxPrice="@Model.MaxPrice" asp-route-MinExperience="@Model.MinExperience" asp-route-MaxExperience="@Model.MaxExperience">First</a>
             </li>
             <li class="page-item">
-                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.CurrentPage-1)">Previous</a>
+                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.CurrentPage-1)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-Department="@Model.Department" asp-route-MinPrice="@Model.MinPrice" asp-route-MaxPrice="@Model.MaxPrice" asp-route-MinExperience="@Model.MinExperience" asp-route-MaxExperience="@Model.MaxExperience">Previous</a>
             </li>
         }
         @for (var pge = Model.Pager.StartPage; pge <= Model.Pager.EndPage; pge++)
         {
             <li class="page-item @(pge == Model.Pager.CurrentPage ? "active" : "")">
-                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@pge">@pge</a>
+                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@pge" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-Department="@Model.Department" asp-route-MinPrice="@Model.MinPrice" asp-route-MaxPrice="@Model.MaxPrice" asp-route-MinExperience="@Model.MinExperience" asp-route-MaxExperience="@Model.MaxExperience">@pge</a>
             </li>
         }
         @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
         {
             <li class="page-item">
-                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.CurrentPage+1)">Next</a>
+                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.CurrentPage+1)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-Department="@Model.Department" asp-route-MinPrice="@Model.MinPrice" asp-route-MaxPrice="@Model.MaxPrice" asp-route-MinExperience="@Model.MinExperience" asp-route-MaxExperience="@Model.MaxExperience">Next</a>
             </li>
             <li class="page-item">
-                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.TotalPages)">Last</a>
+                <a class="page-link" asp-page="/MedicalExperts/Index" asp-route-pg="@(Model.Pager.TotalPages)" asp-route-SearchTerm="@Model.SearchTerm" asp-route-FilterBy="@Model.FilterBy" asp-route-Department="@Model.Department" asp-route-MinPrice="@Model.MinPrice" asp-route-MaxPrice="@Model.MaxPrice" asp-route-MinExperience="@Model.MinExperience" asp-route-MaxExperience="@Model.MaxExperience">Last</a>
             </li>
         }
     </ul>

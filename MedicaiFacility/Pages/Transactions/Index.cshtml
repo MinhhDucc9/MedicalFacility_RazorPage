@@ -10,6 +10,26 @@
 <div>
 	<p class="btn btn-primary">Total Balance: @Model.TotalBalance</p>
 </div>
+
+<!-- Simple Search Section -->
+<div class="card mb-3">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label for="SearchTerm" class="form-label">Search Transactions</label>
+                <input type="text" class="form-control" id="SearchTerm" name="SearchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search by payment method, status, type, user name, or amount...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a href="/Transactions/Index" class="btn btn-secondary">Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 <table class="table table-bordered">
 	<thead class="thead-dark">
 		<tr>
@@ -61,25 +81,25 @@
 		@if (Model.Pager.CurrentPage > 1)
 		{
 			<li class="page-item">
-				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.StartPage)">First</a>
+				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.StartPage)" asp-route-SearchTerm="@Model.SearchTerm">First</a>
 			</li>
 			<li class="page-item">
-				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.CurrentPage-1)">Previous</a>
+				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.CurrentPage-1)" asp-route-SearchTerm="@Model.SearchTerm">Previous</a>
 			</li>
 		}
 		@for (var pge = Model.Pager.StartPage; pge <= Model.Pager.EndPage; pge++)
 		{
 			<li class="page-item  @(pge == Model.Pager.CurrentPage? "active": "")">
-				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@pge">@pge</a>
+				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@pge" asp-route-SearchTerm="@Model.SearchTerm">@pge</a>
 			</li>
 		}
 		@if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
 		{
 			<li class="page-item">
-				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.CurrentPage+1)">Next</a>
+				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.CurrentPage+1)" asp-route-SearchTerm="@Model.SearchTerm">Next</a>
 			</li>
 			<li class="page-item">
-				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.TotalPages)">Last</a>
+				<a class="page-link" asp-page="/Transactions/Index" asp-route-pg="@(Model.Pager.TotalPages)" asp-route-SearchTerm="@Model.SearchTerm">Last</a>
 			</li>
 		}
 	</ul>

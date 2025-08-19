@@ -14,7 +14,11 @@ namespace MedicaiFacility.RazorPage.Pages.Appointments
         public Pager Pager { get; set; }
         public List<AppoinmentViewModel> AppointmentViewModels { get; set; } = new List<AppoinmentViewModel>();
         private readonly IAppointmentService _appointmentService;
-        private readonly ITransactionService _transactionService;   
+        private readonly ITransactionService _transactionService;
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
         public IndexModel(IAppointmentService appointmentService, ITransactionService transactionService)
         {
             _appointmentService = appointmentService;
@@ -27,8 +31,13 @@ namespace MedicaiFacility.RazorPage.Pages.Appointments
                 return RedirectToPage("/Index");
             }
             int pageSize = 5;
-            var (list, total) = _appointmentService.GetALlPagainations(pg, pageSize);
+            
+            var (list, total) = !string.IsNullOrEmpty(SearchTerm)
+                ? (list: _appointmentService.SearchAppointments(SearchTerm), total: _appointmentService.SearchAppointments(SearchTerm).Count)
+                : _appointmentService.GetALlPagainations(pg, pageSize);
+                
             Pager = new Pager(total, pg, pageSize);
+            AppointmentViewModels.Clear();
             foreach (var item in list) {
                
                 AppointmentViewModels.Add(

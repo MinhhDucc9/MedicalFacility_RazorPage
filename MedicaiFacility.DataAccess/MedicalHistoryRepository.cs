@@ -19,32 +19,33 @@ namespace MedicaiFacility.DataAccess
         }
         public void Create(MedicalHistory medicalHistory)
         {
-           _Context.MedicalHistories.Add(medicalHistory);
+            _Context.MedicalHistories.Add(medicalHistory);
             _Context.SaveChanges();
         }
 
         public void DeleteById(int id)
         {
-            var item = _Context.MedicalHistories.FirstOrDefault(x=>x.HistoryId == id);
-            if (item != null) { 
+            var item = _Context.MedicalHistories.FirstOrDefault(x => x.HistoryId == id);
+            if (item != null)
+            {
                 _Context.MedicalHistories.Remove(item);
-                _Context.SaveChanges(); 
+                _Context.SaveChanges();
             }
         }
 
         public List<MedicalHistory> GetAll()
         {
-            return _Context.MedicalHistories.Include(x=>x.Appointment).ToList();  
+            return _Context.MedicalHistories.Include(x => x.Appointment).ToList();
         }
 
         public (List<MedicalHistory> list, int totalItems) GetALlPagainations(int pg, int pageSize)
         {
-            var list = _Context.MedicalHistories.OrderByDescending(x=>x.HistoryId).Include(x => x.Appointment).ThenInclude(x=>x.Expert).ThenInclude(x=>x.Expert)
+            var list = _Context.MedicalHistories.OrderByDescending(x => x.HistoryId).Include(x => x.Appointment).ThenInclude(x => x.Expert).ThenInclude(x => x.Expert)
               .Include(x => x.Appointment).ThenInclude(x => x.Patient).ThenInclude(x => x.PatientNavigation)
-              .Include(x=>x.Appointment).ThenInclude(x=>x.Transaction)
+              .Include(x => x.Appointment).ThenInclude(x => x.Transaction)
                 .ToList();
-            int total = list.Count();  
-           Pager pager = new Pager(total,pg,pageSize);
+            int total = list.Count();
+            Pager pager = new Pager(total, pg, pageSize);
             int skipItem = (pg - 1) * pageSize;
             var data = list.Skip(skipItem).Take(pager.Pagesize).ToList();
             return (data, total);
@@ -53,18 +54,18 @@ namespace MedicaiFacility.DataAccess
         public MedicalHistory GetById(int id)
         {
             return _Context.MedicalHistories.Include(x => x.Appointment).ThenInclude(x => x.Expert).ThenInclude(x => x.Expert)
-              .Include(x => x.Appointment).ThenInclude(x => x.Patient).ThenInclude(x => x.PatientNavigation).FirstOrDefault(x => x.HistoryId==id);
+              .Include(x => x.Appointment).ThenInclude(x => x.Patient).ThenInclude(x => x.PatientNavigation).FirstOrDefault(x => x.HistoryId == id);
         }
 
         public void Update(MedicalHistory medicalHistory)
         {
-           _Context.MedicalHistories.Update(medicalHistory);
-            _Context.SaveChanges(); 
+            _Context.MedicalHistories.Update(medicalHistory);
+            _Context.SaveChanges();
         }
 
-        public (List<MedicalHistory> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize,int patientId)
+        public (List<MedicalHistory> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize, int patientId)
         {
-            var list = _Context.MedicalHistories.Where(x=>x.Appointment.PatientId==patientId).OrderByDescending(x => x.HistoryId).Include(x => x.Appointment).ThenInclude(x => x.Expert).ThenInclude(x => x.Expert)
+            var list = _Context.MedicalHistories.Where(x => x.Appointment.PatientId == patientId).OrderByDescending(x => x.HistoryId).Include(x => x.Appointment).ThenInclude(x => x.Expert).ThenInclude(x => x.Expert)
               .Include(x => x.Appointment).ThenInclude(x => x.Patient).ThenInclude(x => x.PatientNavigation)
                 .ToList();
             int total = list.Count();
@@ -85,5 +86,25 @@ namespace MedicaiFacility.DataAccess
             var data = list.Skip(skipItem).Take(pager.Pagesize).ToList();
             return (data, total);
         }
+        public List<MedicalHistory> SearchMedicalHistory(string searchTerm)
+        {
+            if (string.IsNullOrEmpty(searchTerm))
+                return GetAll();
+
+            searchTerm = searchTerm.ToLower();
+            return _Context.MedicalHistories
+                .OrderByDescending(x => x.HistoryId)
+                .Include(x => x.Appointment).ThenInclude(x => x.Expert).ThenInclude(x => x.Expert)
+                .Include(x => x.Appointment).ThenInclude(x => x.Patient).ThenInclude(x => x.PatientNavigation)
+                .Include(x => x.Appointment).ThenInclude(x => x.Transaction)
+                .Where(x =>
+                                    x.Description.ToLower().Contains(searchTerm) ||
+                x.Status.ToLower().Contains(searchTerm) ||
+                    x.Appointment.Status.ToLower().Contains(searchTerm) ||
+                    x.Appointment.Patient.PatientNavigation.FullName.ToLower().Contains(searchTerm) ||
+                    x.Appointment.Expert.Expert.FullName.ToLower().Contains(searchTerm))
+                .ToList();
+        }
     }
 }
+

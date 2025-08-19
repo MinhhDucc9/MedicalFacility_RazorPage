@@ -17,7 +17,6 @@ namespace MedicaiFacility.Service.IService
         public void deleteById(int id);
         (List<HealthRecord>, int totalItem) findAllWithPagination(int pg, int pageSize);
         HealthRecord findByMedicalHistoryId(int hisId);
-
-
+        List<HealthRecord> SearchHealthRecords(string searchTerm);
     }
 }

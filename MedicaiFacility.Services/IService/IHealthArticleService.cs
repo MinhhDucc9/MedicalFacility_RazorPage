@@ -15,5 +15,6 @@ namespace MedicaiFacility.Service.IService
         public void Udpate(HealthArticle healthArticle);
         public void deleteById(int id);
         (List<HealthArticle>, int totalItem) findAllWithPagination(int pg, int pageSize);
+        List<HealthArticle> SearchArticles(string searchTerm);
     }
 }

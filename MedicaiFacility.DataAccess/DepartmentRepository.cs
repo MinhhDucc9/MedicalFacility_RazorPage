@@ -67,5 +67,58 @@ namespace MedicaiFacility.DataAccess
 
             return (data, totalItem);
         }
+
+        public (List<Department>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, bool? isActive, int pg, int pageSize)
+        {
+            var query = _Context.Departments.AsQueryable();
+
+            // Apply search
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                query = query.Where(d => 
+                    d.DepartmentName.Contains(searchTerm) || 
+                    d.Description.Contains(searchTerm));
+            }
+
+            // Apply filters
+            if (isActive.HasValue)
+            {
+                query = query.Where(d => d.IsActive == isActive.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filterBy))
+            {
+                switch (filterBy.ToLower())
+                {
+                    case "name":
+                        query = query.OrderBy(d => d.DepartmentName);
+                        break;
+                    case "name_desc":
+                        query = query.OrderByDescending(d => d.DepartmentName);
+                        break;
+                    case "id":
+                        query = query.OrderBy(d => d.DepartmentId);
+                        break;
+                    case "id_desc":
+                        query = query.OrderByDescending(d => d.DepartmentId);
+                        break;
+                    default:
+                        query = query.OrderBy(d => d.DepartmentId);
+                        break;
+                }
+            }
+            else
+            {
+                query = query.OrderBy(d => d.DepartmentId);
+            }
+
+            int totalItem = query.Count();
+            var data = query
+                .Skip((pg - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return (data, totalItem);
+        }
     }
 }

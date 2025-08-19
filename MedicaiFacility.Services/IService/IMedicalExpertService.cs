@@ -17,6 +17,7 @@ namespace MedicaiFacility.Service.IService
         void DeleteSchedulesByExpertId(int expertId);
             List<MedicalExpert> SearchDoctors(string searchTerm);
         (List<MedicalExpert>, int totalItem) FindAllWithPagination(int pg, int pageSize);
+        (List<MedicalExpert>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, string department, decimal? minPrice, decimal? maxPrice, int? minExperience, int? maxExperience, int pg, int pageSize);
  
         List<string> GetScheduleByExpertId(int expertId);
         List<RatingsAndFeedback> GetFeedbacksByExpertId(int expertId);

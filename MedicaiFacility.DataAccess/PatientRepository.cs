@@ -75,7 +75,7 @@ namespace MedicaiFacility.DataAccess
                     {
                         patient.PatientNavigation.Patient = null;
                         _context.Entry(patient.PatientNavigation).State = EntityState.Modified;
-        }
+                    }
 
                     // Xóa Patient
                     _context.Patients.Remove(patient);
@@ -90,5 +90,20 @@ namespace MedicaiFacility.DataAccess
                 }
             }
         }
-    }
+        public List<Patient> SearchPatients(string searchTerm)
+        {
+            if (string.IsNullOrEmpty(searchTerm))
+                return GetAllPatients().ToList();
+
+            searchTerm = searchTerm.ToLower();
+            return _context.Patients
+                .Include(p => p.PatientNavigation)
+                .Where(p =>
+                    p.PatientNavigation.FullName.ToLower().Contains(searchTerm) ||
+                    p.PatientNavigation.Email.ToLower().Contains(searchTerm) ||
+                    p.PatientNavigation.PhoneNumber.Contains(searchTerm) ||
+                    p.MedicalHistory.ToLower().Contains(searchTerm))
+                .ToList();
+        }
+    }  
 }

@@ -27,6 +27,28 @@ namespace MedicaiFacility.RazorPage.Pages.MedicalExperts
 
         public List<MedicalExpert> MedicalExperts { get; set; }
         public Pager Pager { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string FilterBy { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string Department { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public decimal? MinPrice { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public decimal? MaxPrice { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public int? MinExperience { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public int? MaxExperience { get; set; }
+
         public IndexModel(IMedicalExpertService medicalExpertService)
         {
             _medicalExpertService = medicalExpertService ?? throw new ArgumentNullException(nameof(medicalExpertService));
@@ -42,13 +64,23 @@ namespace MedicaiFacility.RazorPage.Pages.MedicalExperts
 
             try
             {
-                // Fetch paginated MedicalExperts using the service
-                var (medicalExperts, totalItems) = _medicalExpertService.FindAllWithPagination(pageNumber, pageSize);
-
-                MedicalExperts = medicalExperts ?? new List<MedicalExpert>();
-
-                // Set up pagination
-                Pager = new Pager(totalItems, pageNumber, pageSize);
+                // Use search and filter if parameters are provided
+                if (!string.IsNullOrEmpty(SearchTerm) || !string.IsNullOrEmpty(FilterBy) || 
+                    !string.IsNullOrEmpty(Department) || MinPrice.HasValue || MaxPrice.HasValue || 
+                    MinExperience.HasValue || MaxExperience.HasValue)
+                {
+                    var (medicalExperts, totalItems) = _medicalExpertService.SearchAndFilter(
+                        SearchTerm, FilterBy, Department, MinPrice, MaxPrice, MinExperience, MaxExperience, pageNumber, pageSize);
+                    MedicalExperts = medicalExperts ?? new List<MedicalExpert>();
+                    Pager = new Pager(totalItems, pageNumber, pageSize);
+                }
+                else
+                {
+                    // Fetch paginated MedicalExperts using the service
+                    var (medicalExperts, totalItems) = _medicalExpertService.FindAllWithPagination(pageNumber, pageSize);
+                    MedicalExperts = medicalExperts ?? new List<MedicalExpert>();
+                    Pager = new Pager(totalItems, pageNumber, pageSize);
+                }
             }
             catch (Exception ex)
             {

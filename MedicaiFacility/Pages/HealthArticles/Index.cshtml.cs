@@ -18,6 +18,10 @@ namespace MedicaiFacility.RazorPage.Pages.HealthArticles
         private readonly IHealthArticleService _healthArticleService;
         public List<HealthArticleViewModel> HealthArticles = new List<HealthArticleViewModel>();
         public Pager Pager { get; set; }
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
         public IndexModel(IHealthArticleService db)
         {
             _healthArticleService = db;
@@ -30,8 +34,12 @@ namespace MedicaiFacility.RazorPage.Pages.HealthArticles
                 return RedirectToPage("/Index");
             }
             int pageSize = 5;
-            var (list,total) = _healthArticleService.findAllWithPagination(pg,pageSize);
-            Pager = new Pager(total,pg,pageSize);
+            
+            var (list, total) = !string.IsNullOrEmpty(SearchTerm)
+                ? (list: _healthArticleService.SearchArticles(SearchTerm), total: _healthArticleService.SearchArticles(SearchTerm).Count)
+                : _healthArticleService.findAllWithPagination(pg, pageSize);
+                
+            Pager = new Pager(total, pg, pageSize);
             HealthArticles = list.Select(h => new HealthArticleViewModel
             {
                 ArticleID = h.ArticleId,
@@ -44,9 +52,6 @@ namespace MedicaiFacility.RazorPage.Pages.HealthArticles
             return Page();
         }
 
-     
-
-
         public IActionResult OnPostDelete(int articleId) {
        
                var item = _healthArticleService.FindById(articleId);
@@ -57,6 +62,5 @@ namespace MedicaiFacility.RazorPage.Pages.HealthArticles
 
 			return RedirectToPage("/HealthArticles/Index");
 		}
-
     }
 }

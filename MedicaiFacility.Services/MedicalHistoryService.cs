@@ -20,7 +20,7 @@ namespace MedicaiFacility.Service
 
         public void Create(MedicalHistory medicalHistory)
         {
-            _medicalHistoryRepository.Create(medicalHistory);  
+            _medicalHistoryRepository.Create(medicalHistory);
         }
 
         public void DeleteById(int id)
@@ -30,7 +30,7 @@ namespace MedicaiFacility.Service
 
         public List<MedicalHistory> GetAll()
         {
-         return _medicalHistoryRepository.GetAll();
+            return _medicalHistoryRepository.GetAll();
         }
 
         public (List<MedicalHistory> list, int totalItems) GetALlPagainations(int pg, int pageSize)
@@ -40,7 +40,7 @@ namespace MedicaiFacility.Service
 
         public (List<MedicalHistory> list, int totalItems) GetALlPagainationsByExpertId(int pg, int pageSize, int expertId)
         {
-           return _medicalHistoryRepository.GetALlPagainationsByExpertId(pg, pageSize, expertId);
+            return _medicalHistoryRepository.GetALlPagainationsByExpertId(pg, pageSize, expertId);
         }
 
         public (List<MedicalHistory> list, int totalItems) GetALlPagainationsByPatientId(int pg, int pageSize, int patientId)
@@ -55,7 +55,11 @@ namespace MedicaiFacility.Service
 
         public void Update(MedicalHistory medicalHistory)
         {
-            _medicalHistoryRepository.Update(medicalHistory);   
+            _medicalHistoryRepository.Update(medicalHistory);
+        }
+        public List<MedicalHistory> SearchMedicalHistory(string searchTerm)
+        {
+            return _medicalHistoryRepository.SearchMedicalHistory(searchTerm);
         }
     }
 }

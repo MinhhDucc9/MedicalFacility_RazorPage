@@ -15,5 +15,6 @@ namespace MedicaiFacility.DataAccess.IRepostory
         void UpdateDisease(Disease disease);
         void DeleteDisease(int id);
         (List<Disease>, int totalItem) FindAllWithPagination(int pg, int pageSize);
+        (List<Disease>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, int pg, int pageSize);
     }
 }

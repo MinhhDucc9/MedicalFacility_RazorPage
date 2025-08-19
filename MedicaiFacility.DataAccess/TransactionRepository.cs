@@ -66,6 +66,24 @@ namespace MedicaiFacility.DataAccess
 			var data = list.Skip(skipItem).Take(pager.Pagesize).ToList();
 			return (data, total);
 		}
-		
+
+		public List<Transaction> SearchTransactions(string searchTerm)
+		{
+			if (string.IsNullOrEmpty(searchTerm))
+				return GetAll();
+
+			searchTerm = searchTerm.ToLower();
+			return _Context.Transactions
+				.OrderByDescending(t => t.TransactionId)
+				.Include(t => t.User)
+				.Include(t => t.Balance)
+				.Where(t => 
+					t.PaymentMethod.ToLower().Contains(searchTerm) ||
+					t.TransactionStatus.ToLower().Contains(searchTerm) ||
+					t.TransactionType.ToLower().Contains(searchTerm) ||
+					(t.User != null && t.User.FullName.ToLower().Contains(searchTerm)) ||
+					t.Amount.ToString().Contains(searchTerm))
+				.ToList();
+		}
 	}
 }

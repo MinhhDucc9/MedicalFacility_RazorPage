@@ -16,7 +16,6 @@ namespace MedicaiFacility.Service.IService
 		(List<Transaction>, int totalItems) GetListByPagination(int pg, int pagesize);
 		void Create(Transaction transaction);
 		(List<Transaction>, int totalItems) GetListByPaginationWithPatientId(int pg, int pageSize, int patientId);
-
-
+		List<Transaction> SearchTransactions(string searchTerm);
     }
 }

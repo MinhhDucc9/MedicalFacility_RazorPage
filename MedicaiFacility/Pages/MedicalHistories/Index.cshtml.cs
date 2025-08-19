@@ -21,6 +21,10 @@ namespace MedicaiFacility.RazorPage.Pages.MedicalHistories
         private readonly IMedicalHistoryService _medicalHistoryService;
         private readonly ITransactionService _transactionService;
         private readonly ISystemBalanceService _systemBalanceService;
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
         public IndexModel(IMedicalHistoryService medicalHistoryService, ITransactionService transactionService, ISystemBalanceService systemBalanceService)
         {
             _medicalHistoryService = medicalHistoryService;
@@ -35,10 +39,14 @@ namespace MedicaiFacility.RazorPage.Pages.MedicalHistories
             }
             TotalBalance = _systemBalanceService.GetBalance(1).TotalBalance;
             int pageSize = 5;
-            var (listByPagination, total) = _medicalHistoryService.GetALlPagainations(pg,pageSize);
+            
+            var (listByPagination, total) = !string.IsNullOrEmpty(SearchTerm)
+                ? (listByPagination: _medicalHistoryService.SearchMedicalHistory(SearchTerm), total: _medicalHistoryService.SearchMedicalHistory(SearchTerm).Count)
+                : _medicalHistoryService.GetALlPagainations(pg, pageSize);
          
             Pager = new Pager(total, pg, pageSize);
             var checkPage =Pager.TotalPages;
+            MedicalHistoryViewModels.Clear();
             foreach (var item in listByPagination) {
                 MedicalHistoryViewModels.Add(new MedicalHistoryViewModel {
                     HistoryId = item.HistoryId,

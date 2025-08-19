@@ -53,5 +53,10 @@ namespace MedicaiFacility.Service
 		{
 			_transactionRepository.Update(transaction);
 		}
+
+		public List<Transaction> SearchTransactions(string searchTerm)
+		{
+			return _transactionRepository.SearchTransactions(searchTerm);
+		}
 	}
 }

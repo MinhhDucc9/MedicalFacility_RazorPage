@@ -18,6 +18,10 @@ namespace MedicaiFacility.RazorPage.Pages.HealthRecords
         public Pager Pager { get; set; }
         private readonly IHealthRecordService _healthRecordService;
         private readonly IUserService _userService;
+        
+        [BindProperty(SupportsGet = true)]
+        public string SearchTerm { get; set; }
+        
         public IndexModel(IHealthRecordService healthRecordService,IUserService userService)
         {
             _healthRecordService = healthRecordService;
@@ -31,10 +35,15 @@ namespace MedicaiFacility.RazorPage.Pages.HealthRecords
                 return RedirectToPage("/Index");
             }
             int pageSize = 5;
-            var (HealthRecordWithPagination, totalItem) = _healthRecordService.findAllWithPagination(pg, pageSize);
-            Pager = new Pager(totalItem,pg, pageSize);
+            
+            var (HealthRecordWithPagination, totalItem) = !string.IsNullOrEmpty(SearchTerm)
+                ? (HealthRecordWithPagination: _healthRecordService.SearchHealthRecords(SearchTerm), totalItem: _healthRecordService.SearchHealthRecords(SearchTerm).Count)
+                : _healthRecordService.findAllWithPagination(pg, pageSize);
+                
+            Pager = new Pager(totalItem, pg, pageSize);
 			
 			HealthRecord = HealthRecordWithPagination.ToList();
+            HealthRecordViewModel.Clear();
             foreach (var item in HealthRecord) {
                 HealthRecordViewModel.Add(
                     new HealthRecordViewModel

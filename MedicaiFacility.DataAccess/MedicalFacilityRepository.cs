@@ -179,5 +179,73 @@ namespace MedicaiFacility.DataAccess
                 .Select(fd => fd.DepartmentId)
                 .ToList();
         }
+
+        public (List<MedicalFacility>, int totalItem) SearchAndFilter(string searchTerm, string filterBy, string address, int pg, int pageSize)
+        {
+            var query = _Context.MedicalFacilities.AsQueryable();
+
+            // Apply search
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                query = query.Where(f => 
+                    f.FacilityName.Contains(searchTerm) || 
+                    f.Service.Contains(searchTerm) ||
+                    f.FacilityType.Contains(searchTerm) ||
+                    f.ContactInfo.Contains(searchTerm));
+            }
+
+            // Apply address filter
+            if (!string.IsNullOrEmpty(address))
+            {
+                query = query.Where(f => f.Address.Contains(address));
+            }
+
+            // Apply sorting
+            if (!string.IsNullOrEmpty(filterBy))
+            {
+                switch (filterBy.ToLower())
+                {
+                    case "name":
+                        query = query.OrderBy(f => f.FacilityName);
+                        break;
+                    case "name_desc":
+                        query = query.OrderByDescending(f => f.FacilityName);
+                        break;
+                    case "type":
+                        query = query.OrderBy(f => f.FacilityType);
+                        break;
+                    case "type_desc":
+                        query = query.OrderByDescending(f => f.FacilityType);
+                        break;
+                    case "service":
+                        query = query.OrderBy(f => f.Service);
+                        break;
+                    case "service_desc":
+                        query = query.OrderByDescending(f => f.Service);
+                        break;
+                    case "id":
+                        query = query.OrderBy(f => f.FacilityId);
+                        break;
+                    case "id_desc":
+                        query = query.OrderByDescending(f => f.FacilityId);
+                        break;
+                    default:
+                        query = query.OrderBy(f => f.FacilityId);
+                        break;
+                }
+            }
+            else
+            {
+                query = query.OrderBy(f => f.FacilityId);
+            }
+
+            int totalItem = query.Count();
+            var data = query
+                .Skip((pg - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            return (data, totalItem);
+        }
     }
 }
