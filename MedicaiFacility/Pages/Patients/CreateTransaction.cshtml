@@ -78,14 +78,13 @@
 		<form id="paymentForm" method="post" asp-page-handler="ConfirmTransaction">
 			<input type="hidden" name="expertId" value="@Model.MedicalExpert.ExpertId">
             <input type="hidden" name="AmountAccepted" value="@Model.MedicalExpert.PriceBooking">
-			<label for="paymentMethod">Choose Payment Method:</label>
+			<label for="paymentMethod">Transaction Confirmation:</label>
 			<select required name="PaymentMethodSelected" id="paymentMethod" class="styled-select">
-				<option value="VNPay">VNPay</option>
-				<option value="MOMO">Momo</option>
+				<option value="Confirmed">Confirmed</option>
 			</select>
 
 			<div class="button-group">
-				<button type="submit" class="btn btn-success">✅ Confirm & Pay</button>
+				<button type="submit" class="btn btn-success">✅ Confirm Transaction</button>
 				<button type="button" class="btn btn-secondary" onclick="closeModal()">❌ Cancel</button>
 			</div>
 		</form>

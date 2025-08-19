@@ -57,7 +57,7 @@ namespace MedicaiFacility.RazorPage.Pages.Appointments
                         {
                             BalanceId = 1,
                             UserId = item.PatientId,
-                            PaymentMethod = "Vn pay",
+                            PaymentMethod = "Confirmed",
                             Amount = existingTransaction.Amount,
                             TransactionStatus = "success",
                             CreatedAt = DateTime.Now,

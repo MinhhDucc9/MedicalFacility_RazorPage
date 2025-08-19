@@ -87,7 +87,7 @@ namespace MedicaiFacility.RazorPage.Pages.MedicalHistories
                 {
                     BalanceId = 1,
                     UserId = item.Appointment.ExpertId,
-                    PaymentMethod = "MOMO",
+                    PaymentMethod = "Confirmed",
                     Amount = transactionPayed.Amount,
                     TransactionStatus = "Success",
                     CreatedAt = DateTime.Now,

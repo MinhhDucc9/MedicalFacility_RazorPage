@@ -24,7 +24,7 @@
             <th>Address</th>
             <th>Start Date</th>
             <th>End Date</th>
-            <th>PaymentMethod</th>
+            			<th>Payment Confirmation</th>
             <th>Amount</th>
             <th>Transaction Status</th>
             <th>Appointment Status</th>
@@ -43,7 +43,7 @@
                 <td>@(appointment.Address ?? "N/A")</td>
                 <td>@appointment.StartDate.ToString()</td>
                 <td>@appointment.EndDate.ToString()</td>
-                <td>@(appointment.PaymentMethod ?? "N/A")</td>
+                <td>@(appointment.PaymentMethod ?? "Not Confirmed")</td>
                 <td>@appointment.Amount.ToString("C")</td>
                 <td>@appointment.TransactionStatus</td>
                 <td>@appointment.Status</td>

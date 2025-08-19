@@ -4,7 +4,8 @@
     Layout = "~/Pages/Shared/_LayoutAdmin.cshtml";
 }
 <div class="text-center">
-    <h1 class="display-4">Create Transaction</h1>
+    <h1 class="display-4">Confirm Transaction</h1>
+    <p class="text-muted">This form confirms that a transaction will be processed. No online payment is required.</p>
 </div>
 <div>
     <p class="btn btn-primary">Total Balance: @Model.TotalBalance</p>
@@ -25,11 +26,9 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Payment Method</label>
+                <label class="form-label">Transaction Status</label>
                 <select class="form-control" asp-for="Transaction.PaymentMethod">
-                    <option value="MOMO">MOMO</option>
-                    <option value="VNPay">VNPay</option>
-                
+                    <option value="Confirmed">Confirmed</option>
                 </select>
             </div>
 
@@ -52,7 +51,7 @@
           
 
             <div class="mb-3">
-                <button type="submit" class="btn btn-primary">Create Transaction</button>
+                <button type="submit" class="btn btn-primary">Confirm Transaction</button>
             </div>
         </form>
     </div>
